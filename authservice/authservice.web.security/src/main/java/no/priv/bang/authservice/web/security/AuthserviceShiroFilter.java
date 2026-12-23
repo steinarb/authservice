@@ -17,7 +17,7 @@ package no.priv.bang.authservice.web.security;
 
 import static org.osgi.service.http.whiteboard.HttpWhiteboardConstants.*;
 
-import javax.servlet.Filter;
+import jakarta.servlet.Filter;
 import org.apache.shiro.config.Ini;
 import org.apache.shiro.realm.Realm;
 import org.apache.shiro.session.mgt.eis.SessionDAO;

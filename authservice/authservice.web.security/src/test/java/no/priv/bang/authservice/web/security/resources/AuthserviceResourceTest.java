@@ -26,9 +26,9 @@ import java.io.InputStreamReader;
 import java.net.URI;
 import java.util.stream.Collectors;
 
-import javax.servlet.http.HttpSession;
-import javax.ws.rs.InternalServerErrorException;
-import javax.ws.rs.core.HttpHeaders;
+import jakarta.servlet.http.HttpSession;
+import jakarta.ws.rs.InternalServerErrorException;
+import jakarta.ws.rs.core.HttpHeaders;
 import org.apache.shiro.authc.AuthenticationException;
 import org.apache.shiro.authc.ExcessiveAttemptsException;
 import org.apache.shiro.subject.Subject;
