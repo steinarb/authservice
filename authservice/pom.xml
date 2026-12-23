@@ -103,6 +103,11 @@
                 <artifactId>commons-collections</artifactId>
                 <version>${commons-logging.version}</version>
             </dependency>
+            <dependency>
+                <groupId>ch.qos.logback</groupId>
+                <artifactId>logback-classic</artifactId>
+                <version>1.6.10</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
