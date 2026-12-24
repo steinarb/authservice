@@ -487,7 +487,6 @@ class UserAdminWebApiServletTest extends ShiroTestBase {
         var request = buildRequest(resource);
         request.setMethod("POST");
         request.setContentType(contenttype);
-        request.addHeader("Content-Type", contenttype);
         return request;
     }
 

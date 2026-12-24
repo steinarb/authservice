@@ -266,7 +266,6 @@ class AuthserviceServletTest extends ShiroTestBase {
         request.setContextPath("/authservice");
         request.setServletPath("");
         request.setContentType(contenttype);
-        request.addHeader("Content-Type", contenttype);
         request.addCookie(new Cookie("NSREDIRECT", originalUrl));
         request.addHeader("Cookie", "NSREDIRECT=" + originalUrl);
         request.setSession(session);
