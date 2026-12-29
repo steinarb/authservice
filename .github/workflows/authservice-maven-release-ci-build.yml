@@ -37,5 +37,4 @@ jobs:
           # Environment variable MAVEN_GPG_PASSPHRASE is picked up by maven-gpg-plugin 3.0.0+
           MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
         run: |
-          mvn --batch-mode clean deploy -Prelease-sign-artifact -DskipTests \
-            -Drevision="${RELEASE_VERSION}"
+          mvn --batch-mode clean deploy -Prelease-sign-artifact -Pcentral -DskipTests -Drevision="${RELEASE_VERSION}"

@@ -87,11 +87,14 @@
                     <flattenMode>resolveCiFriendliesOnly</flattenMode>
                 </configuration>
             </plugin>
-            <plugin>
-                <groupId>org.sonatype.central</groupId>
-                <artifactId>central-publishing-maven-plugin</artifactId>
-            </plugin>
         </plugins>
+        <extensions>
+            <extension>
+                <groupId>org.apache.maven.wagon</groupId>
+                <artifactId>wagon-ssh</artifactId>
+                <version>3.5.3</version>
+            </extension>
+        </extensions>
     </build>
 
     <dependencyManagement>
@@ -256,16 +259,14 @@
     </dependencyManagement>
 
     <distributionManagement>
-        <snapshotRepository>
-            <id>central</id>
-            <name>Central Portal Snapshots</name>
-            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
-        </snapshotRepository>
         <repository>
-            <id>central</id>
-            <name>Central Portal</name>
-            <url>https://central.sonatype.com</url>
+            <id>ssh-maven-travis</id>
+            <url>sftp://maven.bang.priv.no/repository</url>
         </repository>
+        <snapshotRepository>
+            <id>ssh-maven-travis</id>
+            <url>sftp://maven.bang.priv.no/repository</url>
+        </snapshotRepository>
     </distributionManagement>
 
     <licenses>
@@ -327,6 +328,29 @@
                                 </configuration>
                             </execution>
                         </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+        <profile>
+            <id>central</id>
+            <distributionManagement>
+                <snapshotRepository>
+                    <id>central</id>
+                    <name>Central Portal Snapshots</name>
+                    <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+                </snapshotRepository>
+                <repository>
+                    <id>central</id>
+                    <name>Central Portal</name>
+                    <url>https://central.sonatype.com</url>
+                </repository>
+            </distributionManagement>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
                     </plugin>
                 </plugins>
             </build>
