@@ -28,7 +28,12 @@ public class AuthserviceIntegrationTest extends KarafTestSupport {
             .type("xml")
             .classifier("features");
         var options = new Option[] {
-            features(authserviceFeatureRepo)
+            features(authserviceFeatureRepo),
+            editConfigurationFileExtend(
+                "etc/org.ops4j.pax.url.mvn.cfg",
+                "org.ops4j.pax.url.mvn.repositories",
+                ",https://maven.bang.priv.no/repository/@id=bang-priv-no"
+            )
         };
         return Stream.of(super.config(), options).flatMap(Stream::of).toArray(Option[]::new);
     }
