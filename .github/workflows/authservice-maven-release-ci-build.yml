@@ -38,3 +38,7 @@ jobs:
           MAVEN_GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
         run: |
           mvn --batch-mode clean deploy -Prelease-sign-artifact -Pcentral -DskipTests -Drevision="${RELEASE_VERSION}"
+
+      - name: Request new release on javadoc.io to trigger update of the docs
+        run: |
+          curl -s -L https://www.javadoc.io/doc/no.priv.bang.authservice/authservice-parent/${RELEASE_VERSION}/index.html
