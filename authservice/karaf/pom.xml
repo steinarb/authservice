@@ -115,7 +115,7 @@
                 <executions>
                     <execution>
                         <id>attach-karaf-feature</id>
-                        <phase>package</phase>
+                        <phase>process-resources</phase>
                         <goals>
                             <goal>attach-artifact</goal>
                         </goals>
